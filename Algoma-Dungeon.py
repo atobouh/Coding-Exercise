@@ -21,37 +21,73 @@ class Creature:
         self.status = status
         if current_h == None:
             self.current_h = self.max_h
+              
            
-    def attack(target,points):
-        target.current_h -= points
-    def heal(points):
-        pass
-    def takeD(points):
-        pass
+    def attack(self,target,dmgp):
+        if target.current_h >  dmgp:
+            target.current_h -= dmgp
+        else: 
+            target.current_h = 0
     
-#Mages
-class Mage(Creature):
-    pass
+    def heal(self,points):
+        if points > self.max_h:
+            self.current_h = self.max_h
+        else:
+            self.current_h += points 
+        
+    
+#-------Mages--------------------
+class Mage(Creature): 
+    def Fireball(self,target,dmgp=150):
+        target.current_h -= dmgp
+#=================================
+
+#-----Knights----------------------
 class Knight(Creature):
     def gaurd(self):
         print(f"{self.name} guarded")
-    def attack(self,target,dmg):
-       target.current_h -= dmg
-        
-        
+#=====================================        
+    
+#------Skeletons--------------    
 class Skeleton(Creature):
-    pass
+    def ressurect(self):
+        if self.current_h == 0:
+            self.current_h += 30
+            print(f"{self.name} Ressurected!")
+#========================================   
+
+#------Slimes-----------
+class Slime(Creature):
+    def attack(self,target,dmgp):
+        self.heal(5)
+        if target.current_h >  dmgp:
+            target.current_h -= dmgp
+        else: 
+            target.current_h = 0
     
-    
-harold = Mage("Harold",100,100,"alive")
-print(harold.name)
+
 
 
 arthur = Knight("Arthur")
 merlin = Mage("Merlin")
 bones = Skeleton("Bones")
+yolo = Slime("Yolo")
 
 arthur.attack(merlin,20)
 print(merlin.current_h)
+merlin.heal(300)
+print(merlin.current_h)
+arthur.attack(bones,20)
+arthur.attack(bones,20)
+arthur.attack(bones,20)
+arthur.attack(bones,20)
+arthur.attack(bones,20)
+arthur.attack(bones,20)
+bones.ressurect()
+print(bones.current_h)
+arthur.attack(yolo,20)
+yolo.attack(arthur,10)
+print(yolo.current_h)
+
 #arthur.block()
 #bones.attack(arthur)
