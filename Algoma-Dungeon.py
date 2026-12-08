@@ -11,7 +11,7 @@ rprint(Panel.fit("choose a [green]character",border_style="scope.border"))
 
 status = {
     "active" : ["alive","ressurected"],
-    "inacive" : ["dead"]
+    "inactive" : ["dead"]
 }
 
 # Universal Health Manager Function
@@ -155,3 +155,6 @@ merlin.heal(-200)
 print("-----")
 ghost = Knight("Ghost", current_h=0)
 print(ghost.status)
+
+
+deta = {}
