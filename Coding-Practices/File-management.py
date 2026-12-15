@@ -3,14 +3,14 @@
 from pathlib import Path 
 
     
-paths = []
+files = []
 filetree = {}
 
-#Get Paths names
+#Get files names
 for item in Path.cwd().iterdir():
-    paths.append(str(item.absolute().name))
+    files.append(str(item.absolute().name))
 #iterate and split files names and extensions then append them in dictionaries
-for file in paths:
+for file in files:
     i = 0
     fileparts = file.split('.')
     if len(fileparts) > 1: 
@@ -34,25 +34,67 @@ print("\n".join(filetree.get("py")))
 """
 
 from pathlib import Path
+from rich import print as rprint
+from rich.panel import Panel
+from rich import box
 
 paths = []
+files = []
 filetree = {}
 
 # Get path names
 for item in Path.cwd().iterdir():
-    paths.append(str(item.absolute().name))
+    paths.append(item.absolute()._raw_path)
+    files.append(str(item.absolute().name))
 
 # Classify files
-for file in paths:
+for file,a in zip(files, paths):
     fileparts = file.split(".")
-
+    fileext = fileparts[-1]
     if len(fileparts) > 1:
         filename = "".join(fileparts[:-1])
         fileext = fileparts[-1]
 
-        filetree.setdefault(fileext, []).append(filename)
+        filetree.setdefault(fileext, {})
+        filetree[fileext].setdefault(filename,a)
 
     else:
-        filetree.setdefault("noext", []).append(file)
+        filetree.setdefault("noext", {})
+        filetree["noext"].setdefault(file,a)
+        
+#rprint(paths)
+#rprint("\n")
+#rprint(filetree)
+   
+   
+    
+rprint(Panel("Search a File",box=box.HORIZONTALS))
 
-print(filetree)
+
+
+def prompt_querry():
+    rprint(" - Type File name -")
+    querry  = input()
+    return querry
+
+
+
+def check_file():
+    querry = prompt_querry()
+    found = 0
+    path = None
+    for i in filetree.keys():
+        if querry in  filetree[i]:
+            found = 1
+            path = filetree[i][querry]
+            break
+        else:
+            found = 0
+    if found == 1:
+        #rprint("Found")
+        rprint(f"Location : {path}")
+    else:
+        rprint("NotFound")
+        check_file()
+    
+check_file()
