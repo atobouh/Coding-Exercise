@@ -54,19 +54,12 @@ for file,a in zip(files, paths):
     if len(fileparts) > 1:
         filename = "".join(fileparts[:-1])
         fileext = fileparts[-1]
+        #Set the category = File extension e.g py for .py files and append the file name and its path 
+        filetree.setdefault(fileext, {}).setdefault(filename,a)
 
-        filetree.setdefault(fileext, {})
-        filetree[fileext].setdefault(filename,a)
-
-    else:
-        filetree.setdefault("noext", {})
-        filetree["noext"].setdefault(file,a)
-        
-#rprint(paths)
-#rprint("\n")
-#rprint(filetree)
-   
-   
+    else:#Create the Categorie no ext and apend the file and its path in it
+        filetree.setdefault("noext", {}).setdefault(file,a)
+    
     
 rprint(Panel("Search a File",box=box.HORIZONTALS))
 

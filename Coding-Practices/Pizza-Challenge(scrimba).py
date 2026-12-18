@@ -22,8 +22,11 @@ class Pizza:
         if topping in self.toppings:
             try:
                 self.toppings.remove(topping)
-            finally:
+                print(f"Toppings Removed : {topping}")
+            except:
                 print("something went wrong with tupple removal")
+            finally:
+                pass
 
     def details(self):
         print("---Pizza Details----")
